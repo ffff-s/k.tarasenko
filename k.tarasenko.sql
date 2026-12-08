@@ -2,7 +2,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict kxAAfE7xRDRgCjWfS914nnaInILTzsh7ZeaT1vI4abCzuqVdtupBwXgtn6I30jW
+
 
 -- Dumped from database version 18.6
 -- Dumped by pg_dump version 18.6
@@ -27,7 +27,7 @@ DROP DATABASE IF EXISTS "k.tarasenko";
 -- Name: k.tarasenko; Type: DATABASE; Schema: -; Owner: -
 --
 
-CREATE DATABASE "k.tarasenko" WITH TEMPLATE = template0 ENCODING = 'UTF8' LOCALE_PROVIDER = libc LOCALE = 'Russian_Russia.1251';
+CREATE DATABASE "k.tarasenko" WITH TEMPLATE = template0 ENCODING = 'UTF8';
 
 
 \connect "k.tarasenko"
