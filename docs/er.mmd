@@ -1,0 +1,40 @@
+erDiagram
+    owners ||--o{ pets : "owns"
+    pets ||--o{ vaccinations : "receives"
+    vaccines ||--o{ vaccinations : "used in"
+    vets ||--o{ vaccinations : "performs"
+
+    owners {
+        serial owner_id PK
+        text full_name
+        text phone UK
+    }
+
+    pets {
+        serial pet_id PK
+        integer owner_id FK
+        text name
+        text species
+        text breed
+        text gender "CHECK (M/F)"
+    }
+
+    vets {
+        serial vet_id PK
+        text full_name
+        text phone UK
+    }
+
+    vaccines {
+        serial vaccine_id PK
+        text title UK
+        numeric price "CHECK >= 0"
+    }
+
+    vaccinations {
+        serial vaccination_id PK
+        integer pet_id FK "UQ (pet, vaccine, date)"
+        integer vaccine_id FK "UQ (pet, vaccine, date)"
+        integer vet_id FK
+        date vaccinated_date "UQ (pet, vaccine, date)"
+    }
