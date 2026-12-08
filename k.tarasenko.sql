@@ -27,7 +27,7 @@ DROP DATABASE IF EXISTS "k.tarasenko";
 -- Name: k.tarasenko; Type: DATABASE; Schema: -; Owner: -
 --
 
-CREATE DATABASE "k.tarasenko" WITH TEMPLATE = template0 ENCODING = 'UTF8' LOCALE_PROVIDER = libc LOCALE = 'Russian_Russia.1251';
+CREATE DATABASE "k.tarasenko" WITH TEMPLATE = template0 ENCODING = 'UTF8';
 
 
 \connect "k.tarasenko"
