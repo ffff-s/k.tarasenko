@@ -161,6 +161,17 @@ CREATE TABLE public.vets (
 
 
 --
+-- TOC entry 230 (class 1259 OID 16910)
+-- Name: pet_vaccines; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.pet_vaccines (
+    pet_id integer NOT NULL,
+    vaccine_id integer NOT NULL
+);
+
+
+--
 -- TOC entry 229 (class 1259 OID 16906)
 -- Name: v_pet_vaccinations; Type: VIEW; Schema: public; Owner: -
 --
@@ -387,6 +398,29 @@ INSERT INTO public.vets VALUES (9, 'Dr. Artem Grigoriev', '+79002220009');
 
 
 --
+-- TOC entry 5072 (class 0 OID 16910)
+-- Dependencies: 230
+-- Data for Name: pet_vaccines; Type: TABLE DATA; Schema: public; Owner: -
+--
+
+INSERT INTO public.pet_vaccines VALUES (1, 3);
+INSERT INTO public.pet_vaccines VALUES (1, 1);
+INSERT INTO public.pet_vaccines VALUES (2, 3);
+INSERT INTO public.pet_vaccines VALUES (3, 2);
+INSERT INTO public.pet_vaccines VALUES (3, 5);
+INSERT INTO public.pet_vaccines VALUES (4, 2);
+INSERT INTO public.pet_vaccines VALUES (5, 6);
+INSERT INTO public.pet_vaccines VALUES (6, 4);
+INSERT INTO public.pet_vaccines VALUES (8, 3);
+INSERT INTO public.pet_vaccines VALUES (9, 6);
+INSERT INTO public.pet_vaccines VALUES (10, 2);
+INSERT INTO public.pet_vaccines VALUES (12, 5);
+INSERT INTO public.pet_vaccines VALUES (13, 2);
+INSERT INTO public.pet_vaccines VALUES (15, 3);
+INSERT INTO public.pet_vaccines VALUES (3, 1);
+
+
+--
 -- TOC entry 5082 (class 0 OID 0)
 -- Dependencies: 219
 -- Name: owners_owner_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
@@ -513,6 +547,15 @@ ALTER TABLE ONLY public.vets
 
 
 --
+-- TOC entry 4910 (class 2606 OID 16914)
+-- Name: pet_vaccines pet_vaccines_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.pet_vaccines
+    ADD CONSTRAINT pet_vaccines_pkey PRIMARY KEY (pet_id, vaccine_id);
+
+
+--
 -- TOC entry 4891 (class 1259 OID 16902)
 -- Name: idx_pets_owner_id; Type: INDEX; Schema: public; Owner: -
 --
@@ -545,6 +588,14 @@ CREATE INDEX idx_vaccinations_vet_id ON public.vaccinations USING btree (vet_id)
 
 
 --
+-- TOC entry 4912 (class 1259 OID 16918)
+-- Name: idx_pet_vaccines_vaccine_id; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX idx_pet_vaccines_vaccine_id ON public.pet_vaccines USING btree (vaccine_id);
+
+
+--
 -- TOC entry 4909 (class 2606 OID 16839)
 -- Name: pets pets_owner_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
@@ -554,21 +605,30 @@ ALTER TABLE ONLY public.pets
 
 
 --
--- TOC entry 4910 (class 2606 OID 16887)
--- Name: vaccinations vaccinations_pet_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- TOC entry 4913 (class 2606 OID 16919)
+-- Name: pet_vaccines pet_vaccines_pet_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.pet_vaccines
+    ADD CONSTRAINT pet_vaccines_pet_id_fkey FOREIGN KEY (pet_id) REFERENCES public.pets(pet_id) ON UPDATE CASCADE ON DELETE RESTRICT;
+
+
+--
+-- TOC entry 4914 (class 2606 OID 16924)
+-- Name: pet_vaccines pet_vaccines_vaccine_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.pet_vaccines
+    ADD CONSTRAINT pet_vaccines_vaccine_id_fkey FOREIGN KEY (vaccine_id) REFERENCES public.vaccines(vaccine_id) ON UPDATE CASCADE ON DELETE RESTRICT;
+
+
+--
+-- TOC entry 4915 (class 2606 OID 16929)
+-- Name: vaccinations vaccinations_pet_vaccine_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.vaccinations
-    ADD CONSTRAINT vaccinations_pet_id_fkey FOREIGN KEY (pet_id) REFERENCES public.pets(pet_id) ON UPDATE CASCADE ON DELETE RESTRICT;
-
-
---
--- TOC entry 4911 (class 2606 OID 16892)
--- Name: vaccinations vaccinations_vaccine_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
---
-
-ALTER TABLE ONLY public.vaccinations
-    ADD CONSTRAINT vaccinations_vaccine_id_fkey FOREIGN KEY (vaccine_id) REFERENCES public.vaccines(vaccine_id) ON UPDATE CASCADE ON DELETE RESTRICT;
+    ADD CONSTRAINT vaccinations_pet_vaccine_fkey FOREIGN KEY (pet_id, vaccine_id) REFERENCES public.pet_vaccines(pet_id, vaccine_id) ON UPDATE CASCADE ON DELETE RESTRICT;
 
 
 --
@@ -585,5 +645,3 @@ ALTER TABLE ONLY public.vaccinations
 --
 -- PostgreSQL database dump complete
 --
-
-
