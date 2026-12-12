@@ -1,11 +1,5 @@
 erDiagram
-    owners ||--o{ pets : ""
-    pets ||--o{ visits : ""
-    vets ||--o{ visits : ""
-    visits ||--o{ vaccination_records : ""
-    vaccines ||--o{ vaccination_records : ""
-
-    owners {
+    owner {
         bigint owner_id PK
         text full_name
         text phone UK
@@ -13,7 +7,22 @@ erDiagram
         text address
     }
 
-    pets {
+    vet {
+        bigint vet_id PK
+        text full_name
+        text phone UK
+        text specialization
+        integer experience_years
+    }
+
+    vaccine {
+        bigint vaccine_id PK
+        text title UK
+        numeric price
+        text manufacturer
+    }
+
+    pet {
         bigint pet_id PK
         bigint owner_id FK
         text name
@@ -22,22 +31,7 @@ erDiagram
         text gender
     }
 
-    vets {
-        bigint vet_id PK
-        text full_name
-        text phone UK
-        text specialization
-        integer experience_years
-    }
-
-    vaccines {
-        bigint vaccine_id PK
-        text title UK
-        numeric price
-        text manufacturer
-    }
-
-    visits {
+    visit {
         bigint visit_id PK
         bigint pet_id FK
         bigint vet_id FK
@@ -45,8 +39,14 @@ erDiagram
         text notes
     }
 
-    vaccination_records {
+    vaccination_record {
         bigint record_id PK
-        bigint visit_id FK
-        bigint vaccine_id FK
+        bigint visit_id FK, UK
+        bigint vaccine_id FK, UK
     }
+
+    owner ||--o{ pet : ""
+    pet ||--o{ visit : ""
+    vet ||--o{ visit : ""
+    visit ||--o{ vaccination_record : ""
+    vaccine ||--o{ vaccination_record : ""
